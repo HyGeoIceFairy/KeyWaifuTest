@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Key社女主测试 - 寻找你的奇迹</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入强大的网页截图库 -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+<!-- BGM 播放器 -->
+<audio id="bgm" loop>
+    <source src="./bgm.flac" type="audio/mpeg">
+</audio>
+<button id="music-toggle" onclick="toggleMusic()" title="播放/暂停音乐">🎵</button>
+
+<!-- 全局导航栏 (现在使用 JS 切换视图，不再跳转网页) -->
+<div class="navbar">
+    <a href="#" id="nav-test" class="active" onclick="switchView('test')">开始测试</a>
+    <a href="#" id="nav-gallery" onclick="switchView('gallery')">角色图鉴</a>
+</div>
+
+<!-- ================= 视图 1：测试与结果区 ================= -->
+<div id="view-test" class="page-container">
+    <div class="glass-card" id="home-container">
+        <h1 class="main-title">寻找你的奇迹</h1>
+        <p class="sub-title">
+            跨越时间、生死与宿命的界限<br>寻找与你灵魂共鸣的那个“她”。
+        </p>
+        <button class="start-btn" onclick="startTest()">奏响命运之键</button>
+    </div>
+
+    <div class="glass-card" id="main-quiz-wrapper">
+        <h2 style="color: var(--primary-color); border-bottom: 1px dashed #ccc; padding-bottom: 10px; margin-top: 0;">命运抉择</h2>
+        
+        <div class="progress-container" id="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div id="quiz-container" style="transition: opacity 0.4s;">
+            <div id="question" class="question-text">加载中...</div>
+            <div id="options"></div>
+        </div>
+
+        <div id="result-container" style="transition: opacity 0.4s;">
+            <!-- 截图范围 capture-area -->
+            <div id="capture-area" style="padding: 10px;">
+                <h3 style="color: var(--text-light); margin-top: 0;">最适合你的Key社女主是：</h3>
+                <img id="result-img" class="heroine-img" src="" crossorigin="anonymous">
+                <div id="result-name" class="heroine-name"></div>
+                <div id="result-desc" class="result-desc-box"></div>
+                <!-- 注意：截图生成时，会自动在这里插入一段宣传语，截完图再删掉 -->
+            </div>
+            
+            <div class="action-btns">
+                <button class="btn-primary" onclick="location.reload()">重新测试</button>
+                <button class="btn-secondary" id="share-btn" onclick="generateShareImage()">📷 保存结果图</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 视图 2：图鉴区 ================= -->
+<div id="view-gallery" class="page-container" style="display: none;">
+    <div class="gallery-container">
+        <div class="glass-card" style="padding: 20px; text-align: center; margin-bottom: 20px; max-width: 100%;">
+            <h1 style="color: var(--primary-color); margin: 0;">奇迹的少女们</h1>
+            <p style="color: var(--text-light); margin: 5px 0 0 0;">收录了所有可能与你相遇的女主角</p>
+        </div>
+        <!-- 卡片动态生成在此处 -->
+        <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+</div>
+
+<!-- 数据与逻辑 -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
