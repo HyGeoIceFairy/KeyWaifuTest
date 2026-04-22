@@ -203,7 +203,7 @@ window.generateShareImage = function () {
     watermark.innerHTML = `
         <div style="margin-top: 20px; padding-top: 15px; border-top: 2px dashed #b2bec3; text-align: center; color: #2d3436; font-size: 14px; font-weight: bold; background: rgba(255,255,255,0.5); padding-bottom: 10px; border-radius: 8px;">
             <p style="margin: 0; color: #ff7675;">🌟 寻找属于你的Key社奇迹！</p>
-            <p style="margin: 5px 0 0 0; color: #636e72;">访问测试网址 👉 <b>尚未确定</b></p>
+            <p style="margin: 5px 0 0 0; color: #636e72;">访问测试网址 👉 <b>https://hygeoicefairy.github.io/KeyWaifuTest/</b></p>
         </div>
     `;
     captureArea.appendChild(watermark); // 塞进页面
